@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://www.sortingspace.com/wp-content/uploads/2020/12/pexels-natasha-fernandez-811572-scaled.jpg');
+            margin: 0;
+            padding: 0;
+            background-color: rgba(0, 0, 0);
+            color: #333;
+        }
+        header {
+            background-color: rgba(0, 0, 0);
+            color: white;
+            text-align: center;
+            padding: 1em;
+        }
+          nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        button {
+            background-color: rgba(0, 0, 0);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: rgba(0, 0, 0);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Journal Management System</h1>
+    <nav>
+    <a href="/" class="btn">Home</a>
+    <a href="/contact" class="btn">Contact</a>
+      <a href="/about" class="btn">About Us</a>
+         <a href="/about">My Journals</a>
+         <a href="/profile" class="btn">Profile</a>
+    <a href="/logout" class="btn">Logout</a>
+  </nav>
+</header>
+
+
+<div class="container">
+    <h2>Submit a New Journal</h2>
+    <form action="/submit-journal" method="POST">
+        <div class="form-group">
+            <label for="journal-title">Journal Title</label>
+            <input type="text" id="journal-title" name="journal_title" required placeholder="Enter journal title">
+        </div>
+        <div class="form-group">
+            <label for="author-name">Author Name</label>
+            <input type="text" id="author-name" name="author_name" required placeholder="Enter author name">
+        </div>
+        <div class="form-group">
+            <label for="journal-content">Journal Content</label>
+            <textarea id="journal-content" name="journal_content" required rows="8" placeholder="Write the journal content here..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="publish-date">Publish Date</label>
+            <input type="date" id="publish-date" name="publish_date" required>
+        </div>
+        <div class="form-group">
+          <a href="/view" class="btn" style="padding: 10px 20px; background-color: #0077b6; color: white; text-decoration: none; border-radius: 5px;">
+    Submit Journal
+</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

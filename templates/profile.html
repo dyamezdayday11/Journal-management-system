@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Journal Management System</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0);
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .profile-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-header img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #0077b6;
+      margin-bottom: 15px;
+    }
+
+    .profile-header h2 {
+      margin: 5px 0;
+      color: #03045e;
+    }
+
+    .profile-header p {
+      color: #555;
+    }
+
+    .journal-section {
+      margin-top: 40px;
+    }
+
+    .journal-section h3 {
+      color: #0077b6;
+      border-bottom: 2px solid #0077b6;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    .journal-card {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .journal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .journal-card h4 {
+      color: #023e8a;
+      margin-bottom: 5px;
+    }
+
+    .journal-card small {
+      color: #999;
+    }
+
+    .journal-card p {
+      color: #444;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: rgba(0, 0, 0);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background-color: rgba(0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Journal Management System</h1>
+  <nav>
+    <a href="/" class="btn">Home</a>
+    <a href="/contact" class="btn">Contact</a>
+      <a href="/about" class="btn">About Us</a>
+     <a href="/about"></a>
+     <a href="/profile" class="btn">Profile</a>
+    <a href="/logout" class="btn">Logout</a>
+  </nav>
+</header>
+
+<div class="profile-container">
+  <div class="profile-header">
+    <img src="profile.jpg" alt="User Profile Picture">
+    <h2>{{ username }}</h2>
+    <p><b>Name: James A. Dayday {{ name }}</p>
+       <p><b>Age: 19 {{ age }}</p>
+       <p><b>Status: Single {{ status }}</p>
+      <p><b>Email: Jamesdayday17@gmail.com {{ email }}</p>
+       <p>Address: Inoburan City of Naga Cebu {{ address }}</p>
+  </div>
+
+  <div class="journal-section">
+    <h3>Your Journals</h3>
+
+    {% if journals %}
+      {% for journal in journals %}
+        <div class="journal-card">
+          <h4>{{ journal.title }}</h4>
+          <small>Published on: {{ journal.date }}</small>
+          <p>{{ journal.content }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No journals yet. <a href="/journal" class=""></a></p>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

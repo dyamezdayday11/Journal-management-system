@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #333;
+
+      /* ✅ Background Image connected properly */
+      background-image: url('https://www.sortingspace.com/wp-content/uploads/2020/12/pexels-natasha-fernandez-811572-scaled.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      height: 100vh;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent box */
+      padding: 80px 20px;
+      text-align: center;
+      margin: 80px auto;
+      width: 80%;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .hero h1 {
+      color: #03045e;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0);
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: rgba(0, 0, 0);
+    }
+
+    footer {
+      background: rgba(0, 0, 0);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Journal Management System</h1>
+    <nav>
+      <a href="/">Home
+           <a href="/contact">Contact</a>
+           <a href="/about">About Us</a>
+         <a href="/journal">My Journals</a>
+      {% if username %}
+
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+      {% else %}
+        <a href="/login"></a>
+        <a href="/signup"></a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <section class="hero">
+    {% if username %}
+      <h1>Welcome Back, {{ username }}!</h1>
+      <p>Ready to share your thoughts today?</p>
+      <a href="/journal" class="btn">Write Journal</a>
+    {% else %}
+      <h1>Share Your Story With the World</h1>
+      <p>Sign up or log in to share your own journals and advice.</p>
+      <a href="/signup" class="btn"></a>
+    {% endif %}
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Journal Management System</p>
+  </footer>
+</body>
+</html>

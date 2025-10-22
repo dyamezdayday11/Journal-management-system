@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Journal Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #333;
+      background-image: url('https://www.sortingspace.com/wp-content/uploads/2020/12/pexels-natasha-fernandez-811572-scaled.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      height: 100vh;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .about-container {
+      background-color: rgba(255, 255, 255, 0.9);
+      max-width: 800px;
+      margin: 80px auto;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .about-container h2 {
+      color: #03045e;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .about-container p {
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .team-section {
+      margin-top: 40px;
+    }
+
+    .team-section h3 {
+      color: #0077b6;
+      border-bottom: 2px solid #0077b6;
+      padding-bottom: 5px;
+      text-align: center;
+    }
+
+    .team-members {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .member {
+      text-align: center;
+      margin: 15px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      padding: 15px;
+      width: 200px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid #0077b6;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: rgba(0, 119, 182, 0.9);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Journal Management System</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/contact">Contact</a>
+      <a href="/about">About Us</a>
+       <a href="/about">My Journals</a>
+      {% if username %}
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+      {% else %}
+        <a href="/login"></a>
+        <a href="/signup"></a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <div class="about-container">
+    <h2>About Our Journal Management System</h2>
+    <p>
+      Welcome to the <strong>Journal Management System</strong> — a platform designed for individuals who love to write, reflect, and share their thoughts.
+      My goal is to provide a digital space where users can record their daily experiences, receive feedback from others, and grow through shared ideas.
+    </p>
+
+    <p>
+      This system allows users to create personal journals, read entries from others, and share advice in a safe and inspiring environment.
+      We believe that everyone has a story worth telling — and our mission is to make storytelling easy, accessible, and meaningful.
+    </p>
+
+    <div class="team-section">
+      <h3>Meet the Owner</h3>
+      <div class="">
+        <div class="member">
+          <img src="profile1.jpg" alt="">
+          <h4>James Dayday</h4>
+          <p>Founder / Developer</p>
+        </div>
+
+          <p></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Journal Management System | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

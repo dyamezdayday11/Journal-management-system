@@ -1,151 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>User Profile - Journal Management System</title>
-  <style>
-    body {
-      font-family: 'Arial', sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f5f5f5;
-      color: #333;
-    }
+    <title>Journal Management System</title>
+    <style>
+       body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url('https://img.freepik.com/premium-photo/educational-concept-books-blue_387680-275.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
 
-    header {
-      background-color: rgba(0, 0, 0);
-      color: white;
-      text-align: center;
-      padding: 20px 0;
-    }
+header {
+    background: #0077b6;
+    color: white;
+    padding: 36px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
 
-    .profile-container {
-      max-width: 900px;
-      margin: 40px auto;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      padding: 30px;
-    }
+nav {
+    background: black;
+    padding: 10px;
+    text-align: center;
+}
 
-    .profile-header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
 
-    .profile-header img {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 3px solid #0077b6;
-      margin-bottom: 15px;
-    }
+nav a:hover { text-decoration: underline; }
 
-    .profile-header h2 {
-      margin: 5px 0;
-      color: #03045e;
-    }
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    margin-top: 30px;
+}
 
-    .profile-header p {
-      color: #555;
-    }
+.profile-card {
+    background: rgba(128,128,128,0.9);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
 
-    .journal-section {
-      margin-top: 40px;
-    }
+.profile-card img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 3px solid #0078ff;
+    margin-bottom: 15px;
+}
 
-    .journal-section h3 {
-      color: #0077b6;
-      border-bottom: 2px solid #0077b6;
-      padding-bottom: 5px;
-      margin-bottom: 20px;
-    }
+.button {
+    display: inline-block;
+    background: #0077b6;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    margin-top: 10px;
+}
 
-    .journal-card {
-      background: #f9f9f9;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 15px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+.section-box {
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
 
-    .journal-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
+.journal-card {
+    background: rgba(128,128,128,0.9);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
 
-    .journal-card h4 {
-      color: #023e8a;
-      margin-bottom: 5px;
-    }
+.journal-card h3 { margin: 0; }
 
-    .journal-card small {
-      color: #999;
-    }
+.avatar-radio img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin: 3px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
 
-    .journal-card p {
-      color: #444;
-      margin-top: 8px;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: rgba(0, 0, 0);
-      color: white;
-      padding: 10px 15px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .btn:hover {
-      background-color: rgba(0, 0, 0);
-    }
-  </style>
+.avatar-radio input:checked + img {
+    border-color: #0077b6;
+}
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>Journal Management System</h1>
-  <nav>
-    <a href="/" class="btn">Home</a>
-    <a href="/contact" class="btn">Contact</a>
-      <a href="/about" class="btn">About Us</a>
-     <a href="/about"></a>
-     <a href="/profile" class="btn">Profile</a>
-    <a href="/logout" class="btn">Logout</a>
-  </nav>
-</header>
+<header>JOURNAL MANAGEMENT SYSTEM</header>
 
-<div class="profile-container">
-  <div class="profile-header">
-    <img src="profile.jpg" alt="User Profile Picture">
-    <h2>{{ username }}</h2>
-    <p><b>Name: James A. Dayday {{ name }}</p>
-       <p><b>Age: 19 {{ age }}</p>
-       <p><b>Status: Single {{ status }}</p>
-      <p><b>Email: Jamesdayday17@gmail.com {{ email }}</p>
-       <p>Address: Inoburan City of Naga Cebu {{ address }}</p>
-  </div>
+<nav>
+    <a href="/">HOME</a>
+    <a href="/profile">PROFILE</a>
+    <a href="/view">JOURNALS</a>
+    <a href="/about">ABOUT US</a>
+    <a href="/contact">CONTACT</a>
+    <a href="/logout">LOGOUT</a>
+</nav>
 
-  <div class="journal-section">
-    <h3>Your Journals</h3>
+<div class="container">
 
-    {% if journals %}
-      {% for journal in journals %}
-        <div class="journal-card">
-          <h4>{{ journal.title }}</h4>
-          <small>Published on: {{ journal.date }}</small>
-          <p>{{ journal.content }}</p>
-        </div>
-      {% endfor %}
-    {% else %}
-      <p>No journals yet. <a href="/journal" class=""></a></p>
-    {% endif %}
-  </div>
+    <!-- USER PROFILE -->
+    <div class="profile-card">
+        <img src="{{ url_for('static', filename='avatars/' + user['avatar']) }}" alt="Profile Avatar">
+        <h2>{{ user['username'] }}</h2>
+        <p>Welcome to your journal space!</p>
+
+        <!-- Change Avatar -->
+        <form method="POST">
+            <div class="avatar-radio">
+                {% for i in range(1,11) %}
+                    <label>
+                        <input type="radio" name="avatar" value="avatar{{ i }}.png" {% if user['avatar'] == 'avatar' + i|string + '.png' %}checked{% endif %}>
+                        <img src="{{ url_for('static', filename='avatars/avatar' + i|string + '.png') }}">
+                    </label>
+                {% endfor %}
+            </div>
+            <button type="submit" class="button">Update Avatar</button>
+        </form>
+
+        <a href="/journal" class="button" style="margin-top:10px;">Write a New Journal</a>
+    </div>
+
+    <!-- LATEST LOGGED-IN USERS -->
+    <div class="section-box">
+        <h2>Latest Active Users</h2>
+        {% if latest_users %}
+            <div class="user-list">
+                {% for u in latest_users %}
+                    <span>
+                        <img src="{{ url_for('static', filename='avatars/' + u['avatar']) }}"> {{ u['username'] }}
+                    </span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No recent users yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- YOUR JOURNALS -->
+    <div class="section-box">
+        <h2>Your Journals</h2>
+        {% if journals %}
+            {% for j in journals %}
+                <div class="journal-card">
+                    <h3>{{ j['title'] }}</h3>
+                    <p>{{ j['content'] }}</p>
+                    <small>Visibility: {{ j['visibility'] }} | Posted: {{ j['created_at'] }} | Likes: {{ j['likes'] }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You have no journals yet.</p>
+        {% endif %}
+    </div>
+
 </div>
-
 </body>
 </html>

@@ -1,114 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Journal Management System</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      color: #333;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Management System</title>
 
-      /* ✅ Background Image connected properly */
-      background-image: url('https://www.sortingspace.com/wp-content/uploads/2020/12/pexels-natasha-fernandez-811572-scaled.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      height: 100vh;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url('https://img.freepik.com/premium-photo/educational-concept-books-blue_387680-275.jpg');
+  background-size: cover;          /* makes it cover whole viewport */
+  background-position: center;     /* centers the image */
+  background-repeat: no-repeat;    /* prevents tiling */
+  background-attachment: fixed;    /* optional: keeps image fixed when scrolling */
+  min-height: 100vh;               /* ensures it always covers full viewport height */
+}
+header {
+  background: #0077b6;
+  padding: 15px;
+  color: white;
+  text-align: center;
+  font-size: 19px;
+}
+nav {
+  background: black;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.hero {
+  padding: 80px 20px;
+  text-align: center;
 
-    header {
-      background-color: rgba(0, 0, 0);
-      color: white;
-      padding: 20px 0;
-      text-align: center;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 10px;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    .hero {
-      background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent box */
-      padding: 80px 20px;
-      text-align: center;
-      margin: 80px auto;
-      width: 80%;
-      border-radius: 15px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-
-    .hero h1 {
-      color: #03045e;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 20px;
-      background: rgba(0, 0, 0);
-      color: white;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 20px;
-      transition: background 0.3s;
-    }
-
-    .btn:hover {
-      background: rgba(0, 0, 0);
-    }
-
-    footer {
-      background: rgba(0, 0, 0);
-      color: white;
-      text-align: center;
-      padding: 10px;
-      margin-top: 40px;
-    }
-  </style>
+}
+.hero h1 {
+  font-size: 40px;
+  color: white;
+}
+.hero p {
+  font-size: 18px;
+  margin-top: 10px;
+  color: black;
+}
+.btn {
+  background: #0077b6;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  font-size: 18px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 20px;
+}
+.btn:hover {
+  background: #005f87;
+}
+.features {
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.feature-box {
+  background: white;
+  width: 250px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.feature-box h3 {
+  color: #0077b6;
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Journal Management System</h1>
-    <nav>
-      <a href="/">Home
-           <a href="/contact">Contact</a>
-           <a href="/about">About Us</a>
-         <a href="/view"></a>
-      {% if username %}
 
-        <a href="/profile">Profile</a>
-        <a href="/logout">Logout</a>
-      {% else %}
-        <a href="/login"></a>
-        <a href="/signup"></a>
-      {% endif %}
-    </nav>
-  </header>
+<header>
+  <h2>JOURNAL MANAGEMENT SYSTEM</h2>
+</header>
 
-  <section class="hero">
-    {% if username %}
-      <h1>Welcome Back, {{ username }}!</h1>
-      <p>Ready to share your thoughts today?</p>
-      <a href="/journal" class="btn">Write Journal</a>
-    {% else %}
-      <h1>Share Your Story With the World</h1>
-      <p>Sign up or log in to share your own journals and advice.</p>
-      <a href="/signup" class="btn">Get Started</a>
-    {% endif %}
-  </section>
+<nav>
+  <a href="/">HOME</a>
+  {% if session.get("user") %}
+    <a href="/profile">PROFILE</a>
+  <a href="/view">JOURNALS</a>
+     <a href="/about">ABOUT US</a>
+   <a href="/contact">CONTACT</a>
+  <a href="/logout">LOGOUT ({{ session['user'] }})</a>
+  {% else %}
+  <a href="/login">LOGIN</a>
+  <a href="/signup">SIGN UP</a>
+  {% endif %}
+</nav>
+<section class="hero">
+  <h1>Welcome to Journal Management System</h1>
 
-  <footer>
-    <p>&copy; 2025 Journal Management System</p>
-  </footer>
+  {% if session.get("user") %}
+  <a href="/journal" class="btn">Start Writing</a>
+  {% else %}
+  <a href="/signup" class="btn">Create Account</a>
+  {% endif %}
+</section>
+
+
+
+
+
 </body>
 </html>

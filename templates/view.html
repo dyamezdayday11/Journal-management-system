@@ -1,99 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>View Journals - Journal Management System</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background-color: #f4f4f4;
-      color: #333;
-    }
-
-    header {
-      background-color: rgba(0, 0, 0);
-      color: white;
-      text-align: center;
-      padding: 1em;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 20px auto;
-      background-color: white;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-
-    h2 {
-      text-align: center;
-      margin-bottom: 30px;
-      color: #03045e;
-    }
-
-    .journal-entry {
-      background-color: #f9fafc;
-      padding: 15px;
-      border-left: 5px solid #0077b6;
-      margin-bottom: 20px;
-      border-radius: 5px;
-    }
-
-    .journal-entry h3 {
-      margin-top: 0;
-      color: #0077b6;
-    }
-
-    .journal-entry .author {
-      font-style: italic;
-      color: #555;
-      margin-bottom: 10px;
-    }
-
-    .journal-entry .date {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 10px;
-    }
-
-    .journal-entry p {
-      line-height: 1.6;
-    }
-
-    .back-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 20px;
-      background-color: #0077b6;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-    }
-
-    .back-btn:hover {
-      background-color: #005f87;
-    }
-
-    footer {
-      background: #0077b6;
-      color: white;
-      text-align: center;
-      padding: 10px;
-      margin-top: 40px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal Management System</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url('https://img.freepik.com/premium-photo/educational-concept-books-blue_387680-275.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+header {
+  background: #0077b6;
+  padding: 36px;
+  text-align: center;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+nav {
+  background: black;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a:hover { text-decoration: underline; }
+.page-title {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 50px;
+  font-weight: bold;
+}
+.journal-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 50px;
+}
+.journal-card {
+  background: rgba(128,128,128,0.9);
+  width: 300px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+.journal-card h3 { color: white; font-size: 24px; }
+.journal-card p { font-size: 15px; line-height: 1.4; color: white; max-height: 80px; overflow: hidden; }
+.journal-info { font-size: 13px; margin-top: 8px; color: white; }
+.btn { display: inline-block; background: #0077b6; color: white; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; margin-top: 5px; border: none; cursor: pointer; }
+.btn:hover { background: #005f87; }
+.like-btn { background: #ff4d6d; }
+.like-btn:hover { background: #d6336c; }
+.comment-input { width: 100%; padding: 6px; border-radius: 5px; margin-bottom:5px; }
+.user-avatar { width: 35px; height: 35px; border-radius:50%; margin-right:8px; vertical-align:middle; }
+</style>
 </head>
 <body>
 
-<header>
-  <h1>Journal Management System</h1>
-</header>
+<header>JOURNAL MANAGEMENT SYSTEM</header>
 
+<nav>
+  <a href="/">HOME</a>
+  <a href="/profile">PROFILE</a>
+  <a href="/view">JOURNALS</a>
+  <a href="/about">ABOUT US</a>
+  <a href="/contact">CONTACT</a>
+  <a href="/logout">LOGOUT</a>
+</nav>
 
+<h2 class="page-title">Journals</h2>
 
-  <a href="/journal" class="back-btn">BACK </a>
+<div class="journal-container">
+{% if journals %}
+  {% for j in journals %}
+  <div class="journal-card">
+    <div>
+      <img src="{{ url_for('static', filename='avatars/' + users[j['user']]['avatar']) }}" class="user-avatar">
+      <strong>{{ j['user'] }}</strong>
+    </div>
+    <h3>{{ j['title'] }}</h3>
+    <p>{{ j['content'] }}</p>
+    <div class="journal-info">
+      Visibility: <strong>{{ j['visibility'] }}</strong> | Posted: {{ j['created_at'] }} | Likes: {{ j['likes'] }}
+    </div>
+
+    {% if j['visibility'] == 'public' %}
+      <button class="btn" onclick="navigator.clipboard.writeText('{{ url_for('view') }}'); alert('Link copied!')">Copy Link</button>
+    {% endif %}
+
+    {% if session.get('user') %}
+    <form action="{{ url_for('like_journal', id=j['id']) }}" method="POST" style="display:inline;">
+      <button type="submit" class="btn like-btn">❤ Like</button>
+    </form>
+    {% endif %}
+
+    {% if session.get('user') == j['user'] %}
+    <form action="{{ url_for('delete_journal', id=j['id']) }}" method="POST" style="display:inline;">
+      <button type="submit" class="btn" onclick="return confirm('Delete this journal?')">Delete</button>
+    </form>
+    {% endif %}
+
+    {% if session.get('user') %}
+    <form method="POST" style="margin-top:10px;">
+      <input type="hidden" name="journal_id" value="{{ j['id'] }}">
+      <input type="text" name="comment" class="comment-input" placeholder="Add a comment..." required>
+      <button type="submit" class="btn">Comment</button>
+    </form>
+    {% endif %}
+
+    {% if comments.get(j['id']) %}
+    <div style="margin-top:5px;">
+      <strong>Comments:</strong>
+      <ul>
+        {% for c in comments[j['id']] %}
+        <li><strong>{{ c['username'] }}:</strong> {{ c['comment'] }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}
+<p style="text-align:center; width:100%; color:white;">No journals yet.</p>
+{% endif %}
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+  <a href="/journal" class="btn">Write New Journal</a>
+</div>
+
 </body>
 </html>
